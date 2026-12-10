@@ -4,9 +4,9 @@ export default function Featured() {
   return (
     <div
       id="featured"
-      className="font-nunito bg-parchment-200 after:bg-rosy-copper-500 relative mx-8 mb-16 px-8 py-14 shadow-[5px_5px_0_var(--color-onyx-900)] after:absolute after:inset-0 after:-z-10 after:translate-x-3.5 after:translate-y-6 after:-rotate-1 after:content-['']"
+      className="font-nunito bg-parchment-100 after:bg-rosy-copper-500 relative mx-8 mb-16 px-8 py-14 shadow-[5px_5px_0_var(--color-onyx-900)] after:absolute after:inset-0 after:-z-10 after:translate-x-3.5 after:translate-y-6 after:-rotate-1 after:content-['']"
     >
-      <h1 className="text-rosy-copper-500 bg-parchment-200 absolute -top-4 -left-3 flex w-fit -rotate-6 items-center px-6 py-4 text-4xl font-bold tracking-wider shadow-[10px_10px_0_var(--color-onyx-900)]">
+      <h1 className="text-rosy-copper-500 bg-parchment-100 absolute -top-4 -left-3 flex w-fit -rotate-6 items-center px-6 py-4 text-4xl font-bold tracking-wider shadow-[10px_10px_0_var(--color-onyx-900)]">
         <Icon icon="charm:north-star" className="mr-2 inline-block"></Icon>
         featured project
       </h1>

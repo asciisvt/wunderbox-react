@@ -13,12 +13,12 @@ export default function Blog() {
           <div className="relative mx-auto max-w-7xl">
             <div className="mt-8 flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div>
-                <p className="font-oswald text-lg font-bold tracking-[0.2em] uppercase">
-                  Ideas, updates &amp; pretty much everything.
-                </p>
-                <h1 className="font-fredoka mt-2 text-[clamp(5rem,16vw,13rem)] leading-[0.78] font-semibold tracking-tighter">
+                <h1 className="font-fredoka text-[clamp(5rem,16vw,13rem)] leading-[0.78] font-semibold tracking-tighter">
                   the blog<span className="text-onyx-900">.</span>
                 </h1>
+                <p className="font-oswald text-lg font-bold pl-8 pt-2 tracking-[0.3em] uppercase">
+                  Ideas, updates &amp; pretty much everything.
+                </p>
               </div>
               <p className="border-onyx-900 max-w-xs border-l-4 pl-4 text-base leading-relaxed font-bold md:mb-2">
                 Behind the scenes for our projects and updates at

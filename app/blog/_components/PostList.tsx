@@ -34,7 +34,7 @@ export default function PostList({ slugs }: { slugs: string[] }) {
   }
 
   return (
-    <ol className="before:bg-parchment-100 relative before:absolute before:top-2 before:bottom-0 before:left-[9px] before:w-1 md:before:left-1/2 md:before:-translate-x-1/2">
+    <ol className="before:bg-parchment-100 relative before:absolute before:top-2 before:bottom-0 before:left-2.25 before:w-1 md:before:left-1/2 md:before:-translate-x-1/2">
       {posts.map(({ slug, data, date }, index) => (
         <li
           key={slug}
@@ -42,7 +42,7 @@ export default function PostList({ slugs }: { slugs: string[] }) {
         >
           <span
             aria-hidden="true"
-            className="border-parchment-100 bg-rosy-copper-500 absolute top-2 left-0 z-10 h-[22px] w-[22px] border-4 md:left-1/2 md:-translate-x-1/2"
+            className="border-parchment-100 bg-rosy-copper-500 absolute top-2 left-0 z-10 h-5.5 w-5.5 border-4 md:left-1/2 md:-translate-x-1/2"
           />
           <div className="md:pr-12 md:text-right lg:pr-16">
             <p className="text-rosy-copper-400 text-xs font-extrabold tracking-[0.2em] uppercase">
@@ -65,7 +65,7 @@ export default function PostList({ slugs }: { slugs: string[] }) {
               href={`/blog/${slug}`}
               className="group border-onyx-900 bg-parchment-100 text-onyx-900 focus-visible:outline-banana-cream-400 block border-4 shadow-[10px_14px_0_var(--color-rosy-copper-500)] transition-transform hover:-translate-y-1 focus-visible:outline-4 focus-visible:outline-offset-8"
             >
-              <div className="border-onyx-900 bg-parchment-200 relative aspect-[2/1] border-b-4">
+              <div className="border-onyx-900 bg-parchment-200 relative aspect-2/1 border-b-4">
                 <div className="absolute inset-0 overflow-hidden bg-black/10">
                   <Image
                     src={data.image}
