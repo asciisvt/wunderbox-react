@@ -6,7 +6,7 @@ export default function Blog() {
   const slugs = getPostSlugs();
 
   return (
-    <div className="font-nunito text-parchment-100 overflow-hidden">
+    <div className="font-nunito text-parchment-100">
       <MainNav />
       <main className="relative">
         <header className="border-onyx-900 bg-banana-cream-500 after:bg-rosy-copper-500 text-rosy-copper-500 relative border-b-4 px-6 pt-16 pb-12 after:absolute after:top-10 after:-left-3 after:-z-10 after:h-full after:w-full after:rotate-2 after:content-[''] sm:px-10 lg:px-16 lg:pt-24 lg:pb-16">

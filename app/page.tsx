@@ -11,7 +11,7 @@ export default function Home() {
       <main>
         <Hero />
         <Featured />
-        <About />
+        {/* <About /> */}
         <LatestNews />
       </main>
     </div>

@@ -1,5 +1,14 @@
 import { Icon } from "@iconify-icon/react";
-import { getPostSlugs, getPostBySlug } from "@/lib/BlogTools";
+import Image from "next/image";
+import Link from "next/link";
+import { getPostBySlug, getPostSlugs } from "@/lib/BlogTools";
+
+const dateFormatter = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  day: "2-digit",
+  year: "numeric",
+  timeZone: "UTC",
+});
 
 export default function LatestNews() {
   const slugs = getPostSlugs();
@@ -25,7 +34,7 @@ export default function LatestNews() {
           view all posts
         </a>
       </div>
-      <div className="grid grid-cols-6 gap-2">
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-3 xl:grid-cols-6">
         {slugs.map((slug) => (
           <NewsItem key={slug} slug={slug} />
         ))}
@@ -35,25 +44,47 @@ export default function LatestNews() {
 }
 
 function NewsItem({ slug }: { slug: string }) {
-  const { data, content } = getPostBySlug(slug);
+  const { data } = getPostBySlug(slug);
+  const date = data.date ? new Date(data.date) : null;
+  const validDate = date && !Number.isNaN(date.getTime()) ? date : null;
+
   return (
-    <a href={`/blog/${slug}`} className="bg-onyx-800 flex flex-col p-4">
-      <div className="flex flex-row justify-between gap-4">
-        <p className="font-bold">{data.category}</p>
-        <p className="text-rosy-copper-500">/</p>
-        <p className="text-parchment-100 italic">{data.date}</p>
+    <Link
+      href={`/blog/${slug}`}
+      className="group border-onyx-900 bg-parchment-100 text-onyx-900 focus-visible:outline-banana-cream-400 flex h-full flex-col border-4 shadow-[10px_14px_0_var(--color-rosy-copper-500)] transition-transform hover:-translate-y-1 focus-visible:outline-4 focus-visible:outline-offset-8"
+    >
+      <div className="border-onyx-900 bg-parchment-200 relative aspect-[2/1] border-b-4">
+        <div className="absolute inset-0 overflow-hidden bg-black/10">
+          <Image
+            src={data.image}
+            alt=""
+            fill
+            unoptimized
+            sizes="(min-width: 1280px) 33vw, (min-width: 640px) 50vw, 100vw"
+            className="object-cover transition-transform duration-300 group-hover:scale-105"
+          />
+        </div>
+        <span className="border-onyx-900 bg-banana-cream-400 absolute -bottom-3 left-3 -rotate-6 border-2 px-3 py-1 text-xs font-extrabold tracking-widest uppercase">
+          {data.category || "From the blog"}
+        </span>
       </div>
-      <div className="aspect-video overflow-hidden">
-        <img
-          src={data.image}
-          alt={data.title}
-          className="h-full w-full object-cover"
-        />
+      <div className="flex grow flex-col p-5 sm:p-7">
+        <time
+          dateTime={validDate?.toISOString()}
+          className="font-oswald text-rosy-copper-600 text-xs font-bold tracking-[0.2em] uppercase"
+        >
+          {validDate ? dateFormatter.format(validDate) : "Date unknown"}
+        </time>
+        <h3 className="font-fredoka mt-3 text-2xl leading-tight font-semibold sm:text-3xl">
+          {data.title}
+        </h3>
+        <p className="text-onyx-700 mt-3 text-base leading-relaxed font-semibold">
+          {data.description}
+        </p>
+        <span className="border-rosy-copper-500 mt-6 inline-flex items-center gap-2 self-start border-b-2 pb-1 text-sm font-extrabold tracking-wide uppercase">
+          Read the story <span aria-hidden="true">↗</span>
+        </span>
       </div>
-      <div className="mt-4 flex flex-col gap-2">
-        <h3 className="text-xl font-bold">{data.title}</h3>
-        <p className="text-parchment-100">{data.description}</p>
-      </div>
-    </a>
+    </Link>
   );
 }

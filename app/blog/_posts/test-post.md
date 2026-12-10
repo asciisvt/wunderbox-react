@@ -9,3 +9,4 @@ image: "/images/bombvest-concept.png"
 ---
 
 This is a test post for the wunderbox.games blog.
+![Cat](https://images.pexels.com/photos/35327568/pexels-photo-35327568.jpeg?cs=srgb&dl=pexels-osmifotografie-35327568.jpg&fm=jpg)
