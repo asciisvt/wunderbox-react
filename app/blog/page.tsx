@@ -1,4 +1,5 @@
 import MainNav from "@/app/_components/navigation/MainNav";
+import Link from "next/link";
 import { getPostSlugs } from "@/lib/BlogTools";
 import PostList from "./_components/PostList";
 
@@ -23,7 +24,7 @@ export default function Blog() {
               <p className="border-onyx-900 max-w-xs border-l-4 pl-4 text-base leading-relaxed font-bold md:mb-2">
                 Behind the scenes for our projects and updates at
                 <span className="bg-rosy-copper-500 text-parchment-100 mx-1 px-0.5">
-                  <a href="/">wunderbox.games</a>
+                  <Link href="/">wunderbox.games</Link>
                 </span>
                 . Follow along, one post at a time.
               </p>

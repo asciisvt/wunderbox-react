@@ -27,12 +27,12 @@ export default function LatestNews() {
           development logs
         </h2>
         <hr className="border-parchment-100 flex-1 border-2" />
-        <a
+        <Link
           className="text-parchment-100 bg-rosy-copper-500 px-8 py-2 text-xl font-bold"
           href="/blog"
         >
           view all posts
-        </a>
+        </Link>
       </div>
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-3 xl:grid-cols-6">
         {slugs.map((slug) => (

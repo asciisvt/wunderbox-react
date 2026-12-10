@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Fredoka, Nunito, Oswald } from "next/font/google";
+import { publicPath } from "@/lib/publicPath";
 import Footer from "./_components/Footer";
 import "./globals.css";
 
@@ -30,7 +31,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${fredoka.variable} ${nunito.variable} ${oswald.variable} h-full antialiased`}
     >
       <body className="bg-onyx-900 flex min-h-screen flex-col">
-        <div className="grain-overlay"></div>
+        <div
+          className="grain-overlay"
+          style={{ backgroundImage: `url("${publicPath("/grain-2.jpg")}")` }}
+        ></div>
         <div className="grow">{children}</div>
         <Footer />
       </body>

@@ -1,5 +1,6 @@
 import HeroImage from "./HeroImage";
 import { Icon } from "@iconify-icon/react";
+import Link from "next/link";
 
 export default function Hero() {
   return (
@@ -25,7 +26,7 @@ export default function Hero() {
             <Icon icon="charm:north-star" className="mr-2 inline-block"></Icon>
             featured project
           </a>
-          <a
+          <Link
             href="/software"
             className="flex items-center px-6 py-4 text-xl font-medium"
           >
@@ -34,7 +35,7 @@ export default function Hero() {
               className="mr-3 inline-block"
             />
             explore software
-          </a>
+          </Link>
         </div>
       </div>
     </div>

@@ -1,4 +1,6 @@
 import { Icon } from "@iconify-icon/react";
+import Link from "next/link";
+import { publicPath } from "@/lib/publicPath";
 
 export default function Featured() {
   return (
@@ -13,7 +15,7 @@ export default function Featured() {
       <div className="flex h-full w-full items-stretch justify-center gap-8">
         <div className="flex flex-1 overflow-hidden border-4 rotate-2 z">
           <img
-            src="/images/bombvest-concept.png"
+            src={publicPath("/images/bombvest-concept.png")}
             className="object-cover"
           ></img>
         </div>
@@ -24,7 +26,7 @@ export default function Featured() {
           </h2>
           <hr className="border-onyx-900 mt-2 mb-4 w-full border" />
           <div className="h-auto w-full">
-            <img src="/images/bombvestlogo.svg" className="h-auto w-full"></img>
+            <img src={publicPath("/images/bombvestlogo.svg")} className="h-auto w-full"></img>
           </div>
           <h2 className="font-oswald mt-8 text-2xl font-bold tracking-widest">
             PREFORM, SURVIVE, REPAY YOUR DEBTS.
@@ -37,7 +39,7 @@ export default function Featured() {
             and break a leg.
           </p>
           <div className="mt-8 flex items-center justify-center gap-4">
-            <a
+            <Link
               href="/software/bombvest"
               className="text-rosy-copper-500 bg-banana-cream-500 border-onyx-900 flex items-center border-3 px-8 py-4 text-3xl font-semibold shadow-[10px_10px_0_var(--color-onyx-900)]"
             >
@@ -46,8 +48,8 @@ export default function Featured() {
                 className="mr-2 inline-block"
               ></Icon>
               view game
-            </a>
-            <a
+            </Link>
+            <Link
               href="/software"
               className="flex items-center px-8 py-4 text-xl font-medium"
             >
@@ -56,7 +58,7 @@ export default function Featured() {
                 className="mr-3 inline-block"
               />
               explore software
-            </a>
+            </Link>
           </div>
         </div>
       </div>

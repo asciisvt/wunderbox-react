@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getPostBySlug } from "@/lib/BlogTools";
 
 export default function LatestPost({
@@ -13,7 +14,7 @@ export default function LatestPost({
         <article className={`bg-parchment-100 text-onyx-900 flex flex-col gap-2 rounded-xl p-4 ${className || ""}`}>
             <h2 className="text-2xl font-bold">{data.title}</h2>
             <p>{data.description}</p>
-            <a href={`/blog/${slug}`}>Read more</a>
+            <Link href={`/blog/${slug}`}>Read more</Link>
         </article>
     );
 }
